@@ -36,7 +36,7 @@ def test_no_expectation_means_no_hallucinations_without_noise():
 def test_only_expectation_ignores_the_tone():
     """w = 1 and an initial expectation of 0: the agent never hears anything."""
     trials = make_test_trials()
-    answers = Agent(w=1, noise_sd=0.3, initial_expectation=0, seed=0).run(trials)
+    answers = Agent(w=1, noise_sd=0, initial_expectation=0, seed=0).run(trials)
     assert answers.sum() == 0
 
 

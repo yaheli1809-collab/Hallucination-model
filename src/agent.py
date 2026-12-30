@@ -1,12 +1,13 @@
 """The virtual participant ("virtual brain").
 
-On each trial the agent senses the tone with noise, combines it with its expectation
-(percept = w * expectation + (1 - w) * sensed), answers "heard" if the percept passes
-a threshold, and updates its expectation toward its answer (Rescorla-Wagner).
+On each trial the agent combines the tone with its expectation and adds sensory noise
+(percept = w * expectation + (1 - w) * tone + noise), answers "heard" if the percept
+passes a threshold, and updates its expectation toward its answer (Rescorla-Wagner).
+The noise is added after the weighting, so changing w changes only the balance between
+expectation and tone, not the amount of noise.
 
 Assumptions:
 - A cue appears on every trial, so the agent keeps one expectation of a tone after it.
-- Tone strength is on a 0-1 scale (0 = no tone).
 - The agent learns from its own answer, since it never sees the true tone.
 """
 
@@ -59,8 +60,7 @@ class Agent:
         noise = self.rng.normal(0.0, self.noise_sd, n) if self.noise_sd > 0 else np.zeros(n)
 
         for t in range(n):
-            sensed = trials[t] + noise[t]
-            percept = self.w * expectation + (1 - self.w) * sensed
+            percept = self.w * expectation + (1 - self.w) * trials[t] + noise[t]
             answer = int(percept > self.threshold)
 
             expectations[t] = expectation
