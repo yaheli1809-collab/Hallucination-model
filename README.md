@@ -1,7 +1,7 @@
 # A Computational Model of Auditory Hallucinations in Schizophrenia
 
 Final project – Computational Neuroscience and Data Analysis.
-Authors: Yahli Avraham, Omer Afik.
+Authors: Yaheli Avraham, Omer Afik.
 
 ## Idea
 
@@ -17,12 +17,12 @@ on virtual participants, and build a tool that estimates `w` from a participant'
 
 | File | Role |
 | --- | --- |
-| `task.py` | Builds the experiment: trial sequence, tone strength, noise |
-| `agent.py` | The virtual brain: learns an expectation, combines it with the senses, answers |
-| `experiment.py` | Runs the three groups: healthy, schizophrenia (high `w`), noisy senses |
-| `measures.py` | Hallucination rate, d' and c |
-| `fit.py` | The tool: estimates `w` from a participant's answers |
-| `plots.py` | Figures for the report and the presentation |
+| `src/task.py` | Builds the experiment: trial sequence, tone strength, noise |
+| `src/agent.py` | The virtual brain: learns an expectation, combines it with the senses, answers |
+| `src/experiment.py` | Runs the three groups: healthy, schizophrenia (high `w`), noisy senses |
+| `src/measures.py` | Hallucination rate, d' and c |
+| `src/fit.py` | The tool: estimates `w` from a participant's answers |
+| `src/plots.py` | Figures for the report and the presentation |
 | `main.py` | Runs everything end to end |
 | `tests/` | Tests for each module |
 
@@ -33,10 +33,6 @@ pip install -r requirements.txt
 python main.py          # run the full pipeline
 pytest                  # run the tests
 ```
-
-## Status
-
-Work in progress. See the work plan in the project document.
 
 ## References
 

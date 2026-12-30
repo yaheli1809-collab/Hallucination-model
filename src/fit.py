@@ -6,8 +6,6 @@ Output: estimated w, the measures, and which explanation fits better
 
 Must reject bad input with a clear error (empty input, values other than 0/1,
 lists of different lengths, too few trials).
-
-Owner: Omer
 """
 
 

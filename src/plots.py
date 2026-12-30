@@ -4,6 +4,4 @@ Planned figures:
 - hallucination rate by group
 - d' against c, one point per participant
 - parameter recovery: true w against estimated w
-
-Owner: Omer
 """

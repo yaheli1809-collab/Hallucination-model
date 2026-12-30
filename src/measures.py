@@ -3,8 +3,6 @@
 - hallucination rate: share of "heard" answers on trials with no tone
 - d': how well the participant tells tone from silence
 - c: how ready the participant is to answer "heard"
-
-Owner: Omer
 """
 
 
